@@ -1,0 +1,75 @@
+/* Emberfall Isle — HUD and overlay styling, same wood-and-ember palette as the world. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #101812; overflow: hidden; }
+body { font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif; color: #f3e9d2; }
+#stage { position: relative; width: 1280px; height: 720px; margin: 0 auto; }
+#game { display: block; width: 1280px; height: 720px; background: #274b2f; }
+.hidden { display: none !important; }
+
+#hud { position: absolute; inset: 0; pointer-events: none; }
+#vitals { position: absolute; top: 12px; left: 12px; width: 300px;
+  background: rgba(16, 24, 18, 0.72); border: 2px solid #6b4f2a; border-radius: 10px; padding: 10px 12px; }
+.bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.bar-label { width: 74px; font-size: 14px; font-weight: bold; }
+.bar { flex: 1; height: 16px; background: #241a12; border: 1px solid #8a6b3f; border-radius: 8px; overflow: hidden; }
+.fill { height: 100%; transition: width 0.25s; }
+.fill.health { background: linear-gradient(#ff7a6b, #c22e1f); }
+.fill.hunger { background: linear-gradient(#ffc46b, #d98a1f); }
+.bar-num { width: 30px; text-align: right; font-size: 13px; }
+#clock-row { display: flex; gap: 10px; font-size: 14px; padding-top: 2px; }
+#day-label { font-weight: bold; color: #ffd98a; }
+#weather-label { color: #9fc3e8; }
+
+#objectives { position: absolute; top: 12px; right: 12px; width: 250px;
+  background: rgba(16, 24, 18, 0.72); border: 2px solid #6b4f2a; border-radius: 10px; padding: 10px 12px; }
+#objectives h3 { font-size: 15px; color: #ffd98a; margin-bottom: 6px; }
+#objectives ul { list-style: none; }
+#objectives li { font-size: 13px; padding: 2px 0; color: #e8dcc0; }
+#objectives li.done { color: #8fd18a; text-decoration: line-through; }
+#objectives .obj-state { float: right; }
+#hint { margin-top: 8px; font-size: 12px; color: #cbb98f; }
+
+#inventory { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+  display: flex; gap: 8px; }
+.slot { width: 64px; background: rgba(16, 24, 18, 0.78); border: 2px solid #6b4f2a;
+  border-radius: 8px; padding: 5px 2px 4px; text-align: center; }
+.slot .icon { font-size: 22px; line-height: 1; }
+.slot .name { font-size: 11px; color: #e8dcc0; }
+.slot .count { font-size: 14px; font-weight: bold; color: #ffd98a; }
+.slot.empty { opacity: 0.45; }
+.slot.equipped { border-color: #ffb347; box-shadow: 0 0 8px rgba(255, 179, 71, 0.7); }
+
+#craft-bar { position: absolute; left: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 6px; }
+.craft-btn { pointer-events: auto; display: flex; align-items: center; gap: 8px;
+  background: rgba(16, 24, 18, 0.82); border: 2px solid #6b4f2a; color: #f3e9d2;
+  border-radius: 8px; padding: 6px 10px; font-size: 13px; cursor: pointer; text-align: left; }
+.craft-btn:hover:not(:disabled) { border-color: #ffb347; }
+.craft-btn:disabled { opacity: 0.45; cursor: default; }
+.craft-btn .key { background: #6b4f2a; border-radius: 4px; padding: 1px 6px; font-weight: bold; }
+.craft-btn .cost { color: #cbb98f; font-size: 12px; }
+
+#toast { position: absolute; left: 50%; bottom: 92px; transform: translateX(-50%);
+  background: rgba(16, 24, 18, 0.85); border: 1px solid #8a6b3f; border-radius: 8px;
+  padding: 6px 14px; font-size: 14px; opacity: 0; transition: opacity 0.3s; }
+#toast.show { opacity: 1; }
+
+#gather-ring { position: absolute; left: 50%; top: 58%; transform: translateX(-50%);
+  width: 180px; text-align: center; }
+#gather-ring .bar { height: 10px; }
+#gather-fill { height: 100%; width: 0%; background: #ffb347; }
+#gather-label { font-size: 13px; text-shadow: 0 1px 2px #000; }
+
+#overlay, #end-overlay { position: absolute; inset: 0; display: flex; align-items: center;
+  justify-content: center; background: rgba(8, 14, 10, 0.55); }
+.panel { width: 560px; background: rgba(20, 30, 22, 0.94); border: 3px solid #8a6b3f;
+  border-radius: 14px; padding: 28px 32px; text-align: center; }
+.panel h1 { font-size: 40px; color: #ffb347; margin-bottom: 6px; }
+.panel .tagline { font-style: italic; color: #ffd98a; margin-bottom: 12px; }
+.panel p { font-size: 15px; line-height: 1.5; margin-bottom: 12px; }
+.controls { list-style: none; text-align: left; margin: 0 auto 16px; width: 420px; font-size: 14px; line-height: 1.7; }
+.controls b { color: #ffd98a; }
+.panel button { pointer-events: auto; font-size: 18px; font-weight: bold; color: #241a12;
+  background: linear-gradient(#ffd98a, #e8963c); border: none; border-radius: 10px;
+  padding: 12px 34px; cursor: pointer; }
+.panel button:hover { filter: brightness(1.1); }
+.panel .foot { font-size: 12px; color: #9b8d6d; margin-top: 14px; margin-bottom: 0; }
