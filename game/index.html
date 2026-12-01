@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Emberfall Isle — a castaway survival game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="vitals">
+      <div class="bar-row"><span class="bar-label">❤ Health</span>
+        <div class="bar"><div id="health-fill" class="fill health"></div></div>
+        <span id="health-num" class="bar-num">100</span></div>
+      <div class="bar-row"><span class="bar-label">🍖 Hunger</span>
+        <div class="bar"><div id="hunger-fill" class="fill hunger"></div></div>
+        <span id="hunger-num" class="bar-num">100</span></div>
+      <div id="clock-row"><span id="day-label">Day 1</span><span id="time-label">Morning</span>
+        <span id="weather-label"></span></div>
+    </div>
+
+    <div id="objectives">
+      <h3>Survive Emberfall Isle</h3>
+      <ul id="objective-list">
+        <li data-obj="axe">Craft an axe <span class="obj-state">○</span></li>
+        <li data-obj="fire">Build a campfire <span class="obj-state">○</span></li>
+        <li data-obj="shelter">Build a shelter <span class="obj-state">○</span></li>
+        <li data-obj="pyre">Light the signal pyre <span class="obj-state">○</span></li>
+      </ul>
+      <p id="hint">WASD move · E gather · click attack</p>
+    </div>
+
+    <div id="inventory"></div>
+
+    <div id="craft-bar"></div>
+
+    <div id="toast"></div>
+    <div id="gather-ring" class="hidden"><div id="gather-fill"></div><span id="gather-label"></span></div>
+  </div>
+
+  <div id="overlay">
+    <div class="panel">
+      <h1>🔥 Emberfall Isle</h1>
+      <p class="tagline">Shipwrecked. Alone. The wolves come out at night.</p>
+      <p>Gather wood, stone and berries. Craft an axe, raise a campfire and a
+         shelter, then light the signal pyre and survive until dawn to be rescued.</p>
+      <ul class="controls">
+        <li><b>WASD / arrows</b> — move</li>
+        <li><b>E</b> or <b>click</b> — gather / chop / attack</li>
+        <li><b>1–5</b> — craft axe, torch, campfire, shelter, signal pyre</li>
+        <li><b>Q</b> — eat a berry &nbsp;·&nbsp; <b>C</b> — cook meat at a fire</li>
+        <li><b>P</b> — pause</li>
+      </ul>
+      <button id="start-btn">Wash ashore</button>
+      <p class="foot">An original game · art, sounds and code made for this bounty · no network needed</p>
+    </div>
+  </div>
+
+  <div id="end-overlay" class="hidden">
+    <div class="panel">
+      <h1 id="end-title"></h1>
+      <p id="end-text"></p>
+      <p id="end-stats"></p>
+      <button id="again-btn">Play again</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
